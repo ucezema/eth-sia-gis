@@ -1,0 +1,139 @@
+# build_data.R - pulls the campaign dashboard and writes the Oromia GIS data (data/ogis_data.json).
+# Same steps and output as python/build_data.py, written in R.
+#
+# Usage (from the project folder):
+#   Rscript R/build_data.R                       # download the live dashboard from GitHub
+#   Rscript R/build_data.R --zip index.zip       # use a local copy
+#   Rscript R/build_data.R --demo --out data/ogis_data_demo.json   # simulated campaign values (marked DEMO)
+#
+# Packages: jsonlite, sf (install.packages(c("jsonlite", "sf")))
+
+suppressPackageStartupMessages({ library(jsonlite); library(sf) })
+sf_use_s2(FALSE)
+
+args <- commandArgs(trailingOnly = TRUE)
+arg <- function(name, default = NULL) { i <- match(name, args); if (is.na(i)) default else args[i + 1] }
+DEMO <- "--demo" %in% args
+ZIP <- arg("--zip")
+OUT <- arg("--out", "data/ogis_data.json")
+URL <- "https://github.com/ephi-ps/epsdv/raw/main/index.zip"
+REGION <- "Oromia"
+
+# ---------------------------------------------------------------- read the dashboard
+if (is.null(ZIP)) { ZIP <- tempfile(fileext = ".zip"); download.file(URL, ZIP, mode = "wb", quiet = TRUE) }
+html <- paste(readLines(unz(ZIP, "index.html"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+between <- function(txt, start, end) {        # text after `start` up to the first `end`
+  i <- regexpr(start, txt, fixed = TRUE)[1] + nchar(start)
+  rest <- substr(txt, i, nchar(txt))
+  substr(rest, 1, regexpr(end, rest, fixed = TRUE)[1] - 1)
+}
+D <- fromJSON(between(html, "window.SIA_DATA = ", ";}catch(e){}"), simplifyVector = FALSE)
+G <- fromJSON(between(html, "window.__GEO_D = ", ";\ntry{ var __GD"), simplifyVector = FALSE)
+rm(html)
+
+# ---------------------------------------------------------------- helpers
+num <- function(x) if (is.numeric(x) && length(x) == 1) x else NA_real_
+wmean <- function(v, w) { ok <- !is.na(v); if (!any(ok)) NA else round(sum(v[ok] * w[ok]) / sum(w[ok]), 1) }
+ssum <- function(v) if (all(is.na(v))) NA else sum(v, na.rm = TRUE)
+key <- function(z, n) paste(z, n, sep = "|")
+nn <- function(x) if (is.null(x)) NA else x
+feat_to_sf <- function(feats, tol) {           # list of GeoJSON features -> simplified sf
+  fc <- list(type = "FeatureCollection", features = feats)
+  s <- st_read(toJSON(fc, auto_unbox = TRUE, digits = NA), quiet = TRUE)
+  st_simplify(s, dTolerance = tol, preserveTopology = TRUE)
+}
+
+cfg <- fromJSON("config/indicators.json", simplifyVector = FALSE)
+xw <- read.csv("config/woreda_crosswalk_oromia.csv", stringsAsFactors = FALSE)
+days <- unlist(D$days); nd <- length(days); covBar <- unlist(D$covBar)
+W <- Filter(function(w) w$region == REGION, D$woredas)
+xmap <- setNames(xw$map_pcode, key(xw$zone, xw$woreda))
+xname <- setNames(xw$map_name, key(xw$zone, xw$woreda))
+unmapped <- setdiff(sapply(W, function(w) key(w$zone, w$name)), names(xmap))
+if (length(unmapped)) message("WARNING - woredas not in the crosswalk: ", paste(unmapped, collapse = ", "))
+dist0 <- Filter(function(r) r$region == REGION, D$distribution$records)
+names(dist0) <- sapply(dist0, function(r) key(r$zone, r$woreda))
+dist <- setNames(lapply(seq_len(nrow(xw)), function(i) dist0[[key(xw$dist_zone[i], xw$dist_woreda[i])]]), key(xw$zone, xw$woreda))
+hfn <- table(sapply(Filter(function(h) h$region == REGION, D$hfMaster), function(h) key(h$zone, h$woreda)))
+
+# ---------------------------------------------------------------- group dashboard woredas into map units
+wk <- sapply(W, function(w) key(w$zone, w$name))
+upc <- xmap[wk]
+set.seed(7)
+units <- list()
+for (pc in unique(na.omit(upc))) {
+  ws <- W[which(upc == pc)]
+  teams <- sapply(ws, function(w) nn(w$planTeams)); teams[is.na(teams)] <- 0
+  v <- list(planTeams = sum(teams))
+  dr <- Filter(Negate(is.null), lapply(ws, function(w) dist[[key(w$zone, w$name)]]))
+  vial <- function(r, k) sum(unlist(r[[k]][c("Number of bOPV Vial", "Number of nOPV2 Vial")]), na.rm = TRUE)
+  al <- sum(sapply(dr, vial, k = "alloc")); de <- sum(sapply(dr, vial, k = "deliv"))
+  v$vials <- if (al > 0) al else NA
+  v$delivPct <- if (al > 0) round(100 * de / al, 1) else NA
+  hubs <- unlist(lapply(dr, function(r) r$hub))
+  v$hub <- if (length(hubs)) names(sort(table(hubs), decreasing = TRUE))[1] else NA
+  day <- function(w, i) if (!is.null(w$d) && i <= length(w$d)) w$d[[i]] else list()
+  dd <- function(f) lapply(seq_len(nd), function(i) sapply(ws, function(w) num(day(w, i)[[f]])))
+  v$cov <- sapply(dd("cov"), wmean, w = teams)
+  v$imIn <- sapply(dd("imIn"), wmean, w = teams)
+  v$imOut <- sapply(dd("imOut"), wmean, w = teams)
+  v$wast <- sapply(dd("wast"), wmean, w = teams)
+  v$ref <- sapply(dd("ref"), ssum)
+  v$zerodose <- sapply(dd("zerodose"), ssum)
+  v$reachPct <- sapply(seq_len(nd), function(i) {
+    rs <- lapply(ws, function(w) day(w, i)$reach)
+    a <- sum(sapply(rs, function(r) if (length(r) == 2 && !is.null(r[[1]])) r[[1]] else 0))
+    b <- sum(sapply(rs, function(r) if (length(r) == 2 && !is.null(r[[2]])) r[[2]] else 0))
+    has <- any(sapply(ws, function(w) { d <- day(w, i); (!is.null(d$supD) && d$supD > 0) || !is.null(d$sup) }))
+    if (b > 0 && has) round(100 * a / b, 1) else NA })
+  pr <- lapply(seq_len(nd), function(i) lapply(ws, function(w) day(w, i)$priority))
+  v$priority <- sapply(pr, function(ps) { lv <- unlist(lapply(ps, function(p) if (!is.null(p$level) && p$level > 0) p$level)); if (length(lv)) min(lv) else NA })
+  action <- lapply(pr, function(ps) { a <- unique(unlist(lapply(ps, function(p) if (!is.null(p$action) && nzchar(p$action)) p$action))); if (length(a)) paste(a, collapse = "; ") else NA })
+  if (DEMO) {                                  # simulated values, never published as real data
+    pace <- runif(1, .75, 1.12); imb <- runif(1, 0, 9); sup <- runif(1, .25, 1)
+    v$cov <- round(pmin(110, covBar * pace + runif(nd, -6, 6)), 1)
+    v$imIn <- round(pmax(0, imb + runif(nd, -2, 3)), 1); v$imOut <- round(pmax(0, imb * 1.3 + runif(nd, -2, 4)), 1)
+    v$wast <- round(runif(nd, 5, 26), 1); v$reachPct <- round(pmin(100, sup * 60 * seq_len(nd) / nd + runif(nd, 0, 10)), 1)
+    v$ref <- cumsum(sample(c(0, 0, 1, 3, 8, 20), nd, TRUE)); v$zerodose <- cumsum(sample(c(0, 2, 5, 15, 40), nd, TRUE))
+    v$priority <- ifelse(v$cov < covBar - 15 | v$imIn > 10, 1, ifelse(v$cov < covBar - 5, 2, ifelse(v$cov < covBar | v$imIn > 5, 3, 4)))
+    v$delivPct <- round(sample(c(runif(1, 30, 89), runif(1, 90, 100), 100), 1), 1)
+  }
+  zs <- unique(sapply(ws, function(w) w$zone))
+  units[[pc]] <- list(id = pc, name = unname(xname[wk[which(upc == pc)][1]]), zones = I(zs),
+                      woredas = I(sapply(ws, function(w) w$name)), v = v, action = action,
+                      hfs = sum(sapply(ws, function(w) { k <- key(w$zone, w$name); if (k %in% names(hfn)) hfn[[k]] else 0 })))
+}
+
+# ---------------------------------------------------------------- geometry
+inreg <- function(fs) Filter(function(f) identical(f$properties$region, REGION), fs)
+wf <- inreg(G$woreda$features); zf <- inreg(G$zone$features)
+wsf <- feat_to_sf(wf, 0.002); zsf <- feat_to_sf(zf, 0.003)
+pick <- rbind(wsf[wsf$p3 %in% names(units), c("p3", "geometry")],
+              setNames(zsf[zsf$p2 %in% names(units), c("p2", "geometry")], c("p3", "geometry")))
+geo <- st_sf(id = pick$p3, name = sapply(pick$p3, function(p) units[[p]]$name), geometry = st_geometry(pick))
+shager <- "ET0420" %in% names(units)
+oth <- wsf[!(wsf$p3 %in% names(units)) & !(shager & wsf$p2 == "ET0420"), "name"]
+reg <- feat_to_sf(Filter(function(f) f$properties$name == REGION, G$region$features), 0.003)["name"]
+gj <- function(s) fromJSON(sf_geojson <- {
+  f <- tempfile(fileext = ".geojson"); st_write(s, f, quiet = TRUE, driver = "GeoJSON"); paste(readLines(f, warn = FALSE), collapse = "") },
+  simplifyVector = FALSE)
+
+pts <- list()
+for (k in c("Supervision" = "points", "Social mobilization" = "smPoints", "Independent monitoring" = "imPoints")) {
+  nm <- names(which(c("Supervision" = "points", "Social mobilization" = "smPoints", "Independent monitoring" = "imPoints") == k))
+  P <- Filter(function(p) !is.null(p) && (is.null(p$region) || p$region == REGION) && is.numeric(p$lat) && is.numeric(p$lon), D[[k]])
+  pts[[nm]] <- lapply(P, function(p) p[intersect(names(p), c("lat", "lon", "day", "zone", "woreda", "level", "agency", "kind", "hh", "reluctance", "hf"))])
+}
+U <- unname(units)
+U <- U[order(sapply(U, function(u) u$zones[1]), sapply(U, function(u) u$name))]
+camp <- any(!is.na(unlist(lapply(U, function(u) u$v$cov))))
+out <- list(
+  meta = list(title = "Oromia polio SIA round 2 - GIS", region = REGION, round = D$round, processedAt = D$processedAt,
+              campaignStarted = camp, demo = DEMO, source = URL, woredas = length(W), mapUnits = length(U),
+              unmapped = I(unmapped), covBar = I(covBar)),
+  days = I(days), indicators = cfg$indicators, groups = cfg$groups, units = U,
+  geo = gj(geo), zones = gj(zsf["name"]), region = gj(reg)$features[[1]], points = pts, others = gj(oth),
+  hubs = D$distribution$centerHub$hubs)
+writeLines(toJSON(out, auto_unbox = TRUE, na = "null", null = "null", digits = NA), OUT, useBytes = TRUE)
+cat(sprintf("%d woredas -> %d map units | campaign data: %s | demo: %s | %.2f MB -> %s\n",
+            length(W), length(U), camp, DEMO, file.size(OUT) / 1e6, OUT))

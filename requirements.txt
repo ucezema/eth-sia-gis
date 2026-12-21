@@ -1,0 +1,3 @@
+folium>=0.17
+pandas
+shapely>=2

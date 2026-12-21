@@ -1,0 +1,277 @@
+zone,woreda,map_pcode,map_name,ocha_zone,match,dist_zone,dist_woreda,dist_match
+Adama City,Awash Melkaa,ET040714,Adama town,East Shewa,city_polygon,Adama City,Awash Melkaa,exact
+Adama City,Badhatu,ET040714,Adama town,East Shewa,city_polygon,Adama City,Badhatu,exact
+Adama City,Barecha,ET040714,Adama town,East Shewa,city_polygon,Adama City,Barecha,exact
+Adama City,Cafee,ET040714,Adama town,East Shewa,city_polygon,Adama City,Cafee,exact
+Adama City,Degaga,ET040714,Adama town,East Shewa,city_polygon,Adama City,Degaga,exact
+Adama City,Dhadacha Arara,ET040714,Adama town,East Shewa,city_polygon,Adama City,Dhadacha Arara,exact
+Adama City,Dheka adi,ET040714,Adama town,East Shewa,city_polygon,Adama City,Dheka Adi,exact
+Adama City,Dire Nagenya,ET040714,Adama town,East Shewa,city_polygon,Adama City,Dire Nagenya,exact
+Adama City,Goro,ET040714,Adama town,East Shewa,city_polygon,Adama City,Goro,exact
+Adama City,Handoode,ET040714,Adama town,East Shewa,city_polygon,Adama City,Handoode,exact
+Adama City,Hangatu,ET040714,Adama town,East Shewa,city_polygon,Adama City,Hangatu,exact
+Adama City,Haroreti,ET040714,Adama town,East Shewa,city_polygon,Adama City,Haroreti,exact
+Adama City,Irrecha,ET040714,Adama town,East Shewa,city_polygon,Adama City,Irrecha,exact
+Adama City,Melka Adama,ET040714,Adama town,East Shewa,city_polygon,Adama City,Melka Adama,exact
+Adama City,Migira,ET040714,Adama town,East Shewa,city_polygon,Adama City,Migira,exact
+Adama City,Oda,ET040714,Adama town,East Shewa,city_polygon,Adama City,Oda,exact
+Adama City,Soloqe Dongore,ET040714,Adama town,East Shewa,city_polygon,Adama City,Soloqe Dongore,exact
+Adama City,Torbn obo,ET040714,Adama town,East Shewa,city_polygon,Adama City,Torbn Obo,exact
+Adama City,Wonji,ET040714,Adama town,East Shewa,city_polygon,Adama City,Wonji,exact
+Agaro Town,Agaro Town,ET040417,Agaro town,Jimma,city_polygon,Agaro Town,Agaro,exact
+AmboTown,AmboTown,ET040515,Ambo town,West Shewa,city_polygon,AmboTown,AmboTown,exact
+Arsi,Aminga,ET040810,Amigna,Arsi,fuzzy 0.83,Arsi Zone,Amigna,fuzzy
+Arsi,Aseko,ET040802,Aseko,Arsi,exact,Arsi Zone,Aseko,exact
+Arsi,Bele Gesgar,ET040823,Bele Gesgar,Arsi,exact,Arsi Zone,Bale Gesger,fuzzy
+Arsi,Bokoji Town,ET040894,Bokoji town,Arsi,exact,Arsi Zone,Bokoji Town,exact
+Arsi,Chole,ET040809,Chole,Arsi,exact,Arsi Zone,Chole,exact
+Arsi,Dhera Town,ET040895,Dera town,Arsi,override,Arsi Zone,Dera Town,fuzzy
+Arsi,Digalu Tijo,ET040815,Degeluna Tijo,Arsi,fuzzy 0.73,Arsi Zone,Digeluna Tijo,fuzzy
+Arsi,Diksis,ET040822,Diksis,Arsi,exact,Arsi Zone,Diksis,exact
+Arsi,Dodota,ET040805,Dodota,Arsi,exact,Arsi Zone,Dodota,exact
+Arsi,Gololcha,ET040803,Golocha,Arsi,override,Arsi Zone,Gololcha,exact
+Arsi,Guna,ET040819,Guna,Arsi,exact,Arsi Zone,Guna,exact
+Arsi,Hetosa,ET040807,Hitosa,Arsi,fuzzy 0.83,Arsi Zone,Hetosa,exact
+Arsi,Honkolo Wabe,ET040824,Inkolo Wabe,Arsi,override,Arsi Zone,Enkolo Wabe,fuzzy
+Arsi,Huruta Town,ET040821,Lude Hitosa,Arsi,override,Arsi Zone,Huruta Town,exact
+Arsi,Jeju,ET040804,Jeju,Arsi,exact,Arsi Zone,Jeju,exact
+Arsi,Lemu bilbilo,ET040818,Limu Bilbilo,Arsi,fuzzy 0.91,Arsi Zone,Lemuna Bilbilo,fuzzy
+Arsi,Lode Hetosa,ET040821,Lude Hitosa,Arsi,fuzzy 0.80,Arsi Zone,Lode Hetosa,exact
+Arsi,Merti,ET040801,Merti,Arsi,exact,Arsi Zone,Merti,exact
+Arsi,Munesa,ET040817,Munessa,Arsi,fuzzy 0.92,Arsi Zone,Munesa,exact
+Arsi,Robe,ET040812,Robe,Arsi,exact,Arsi Zone,Robe,exact
+Arsi,Seru,ET040811,Seru,Arsi,exact,Arsi Zone,Seru,exact
+Arsi,Shenan Kolu,ET040893,Shanan Kolu,Arsi,fuzzy 0.90,Arsi Zone,Shenan Kolu,exact
+Arsi,Sire,ET040820,Sire,Arsi,exact,Arsi Zone,Sire,exact
+Arsi,Sirka,ET040814,Shirka,Arsi,override,Arsi Zone,Sirka,exact
+Arsi,Sude,ET040808,Sude,Arsi,exact,Arsi Zone,Sude,exact
+Arsi,Ticho,ET040813,Tena,Arsi,override,Arsi Zone,Ticho,exact
+Arsi,Tiyo,ET040816,Tiyo,Arsi,exact,Arsi Zone,Tiyo,exact
+Arsi,Ziwaay Dugda,ET040806,Ziway Dugda,Arsi,fuzzy 0.95,Arsi Zone,Zuway Dugda,fuzzy
+Asella Town,Asella,ET040825,Asela town,Arsi,city_polygon,Asella,Assela Town,fuzzy
+Batu Town,Batu Town,ET040798,Batu town,East Shewa,city_polygon,Batu Town,Batu,exact
+Bishoftu City,Abusera,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Abusera,exact
+Bishoftu City,Biftu,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Biftu,exact
+Bishoftu City,Dekabora,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Dekabora,exact
+Bishoftu City,Dire,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Dire,exact
+Bishoftu City,Erer,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Erer,exact
+Bishoftu City,Harsadi,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Harsadi,exact
+Bishoftu City,Hora,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Hora,exact
+Bishoftu City,Kilole,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Kilole,exact
+Bishoftu City,Malka,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Malka,exact
+Bishoftu City,Odanabe,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Odanabe,exact
+Bishoftu City,Tedecha,ET040709,Bishoftu town,East Shewa,city_polygon,Bishoftu City,Tedecha,exact
+Buno Bedele,Bedelle Rural,ET041622,Bedele Zuria,Buno Bedele,fuzzy 0.92,Buno Bedele,Bedele Rural,fuzzy
+Buno Bedele,Bedelle Town,ET041621,Bedele town,Buno Bedele,override,Buno Bedele,Bedele Town,manual
+Buno Bedele,Borecha,ET041607,Borecha,Buno Bedele,exact,Buno Bedele,Boracha,fuzzy
+Buno Bedele,Chewaka,ET041623,Chwaka,Buno Bedele,fuzzy 0.92,Buno Bedele,Chawaqa,fuzzy_region
+Buno Bedele,Chora,ET041603,Chora (Buno Bedele),Buno Bedele,override,Buno Bedele,Chora,exact
+Buno Bedele,Dabo Hana,ET041605,Dabo Hana,Buno Bedele,exact,Buno Bedele,Dabo Hana,exact
+Buno Bedele,Dega,ET041604,Dega,Buno Bedele,exact,Buno Bedele,Dega,exact
+Buno Bedele,Didesa,ET041608,Dedesa,Buno Bedele,fuzzy 0.83,Buno Bedele,Didesa,exact
+Buno Bedele,Gechi,ET041606,Gechi,Buno Bedele,exact,Buno Bedele,Gachi,fuzzy
+Buno Bedele,Mako,ET041618,Meko,Buno Bedele,fuzzy 0.75,Buno Bedele,Makoo,fuzzy
+Dodola Town,Dodola Town,ET041700,Dodola town,West Arsi,city_polygon,Dodola Town,Dodola Town,exact
+East Shewa,Adama,ET040714,Adama town,East Shewa,exact,East Shewa,Adama,exact
+East Shewa,Adami Tulu Jido Kombolicha,ET040708,Adama Tulu Jido Kombolcha,East Shewa,fuzzy 0.93,East Shewa,Adami Tulu Jido Kombolicha,exact
+East Shewa,Ade'a,ET040706,Ada'a,East Shewa,override,East Shewa,Ade'a,exact
+East Shewa,Akaki,ET040712,Akaki,East Shewa,exact,East Shewa,Akaki,exact
+East Shewa,Bora,ET040710,Bora (OR),East Shewa,override,East Shewa,Bora,exact
+East Shewa,Boset,ET040702,Boset,East Shewa,exact,East Shewa,Boset,exact
+East Shewa,Dugda,ET040707,Dugda,East Shewa,exact,East Shewa,Dugda,exact
+East Shewa,Fentale,ET040701,Fentale,East Shewa,exact,East Shewa,Fentale,exact
+East Shewa,Gumbichu,ET040705,Gimbichu,East Shewa,fuzzy 0.88,East Shewa,Gumbichu,exact
+East Shewa,Liben chukala,ET040711,Liben Chukala,East Shewa,exact,East Shewa,Liben Chukala,exact
+East Shewa,Lume,ET040704,Lome (OR),East Shewa,override,East Shewa,Lume,exact
+East Shewa,Meki Town,ET040707,Dugda,East Shewa,override,East Shewa,Meki Town,exact
+East Shewa,Metehara Town,ET040799,Metehara town,East Shewa,exact,East Shewa,Metehara,exact
+East Wollega,Angar Gute,ET040203,Gida Ayana,East Wellega,override,East Wollega,Anger Gute,fuzzy
+East Wollega,Boneya Boshe,ET040205,Boneya Boshe,East Wellega,exact,East Wollega,Boneya Boshe,exact
+East Wollega,Diga,ET040210,Diga,East Wellega,exact,East Wollega,Diga,exact
+East Wollega,Ebantu,ET040202,Ibantu,East Wellega,fuzzy 0.83,East Wollega,Ebantu,exact
+East Wollega,Gida Ayana,ET040203,Gida Ayana,East Wellega,exact,East Wollega,Gida Ayana,exact
+East Wollega,Goby Seyo,ET040208,Gobu Seyo,East Wellega,fuzzy 0.88,East Wollega,Gobu Sayo,fuzzy
+East Wollega,Gudeya Bila,ET040207,Bila Seyo,East Wellega,override,East Wollega,Gudeya Bila,exact
+East Wollega,Guto Gida,ET040213,Guto Gida,East Wellega,exact,East Wollega,Guto Gida,exact
+East Wollega,Haro Limu,ET040204,Haro Limu,East Wellega,exact,East Wollega,Haro Limu,exact
+East Wollega,Jimma Arjo,ET040214,Jimma Arjo,East Wellega,exact,East Wollega,Jimma Arjo,exact
+East Wollega,Kiremu,ET040217,Kiremu,East Wellega,exact,East Wollega,Kiremu,exact
+East Wollega,Leka Dulecha,ET040212,Leka Dulecha,East Wellega,exact,East Wollega,Leka Dulecha,exact
+East Wollega,Limmu,ET040201,Limu (OR),East Wellega,fuzzy 0.73,East Wollega,Limmu,exact
+East Wollega,Nunu kumba,ET040215,Nunu Kumba,East Wellega,exact,East Wollega,Nunu Kumba,exact
+East Wollega,Sasiga,ET040211,Sasiga,East Wellega,exact,East Wollega,Sasiga,exact
+East Wollega,Sibu Sire,ET040209,Sibu Sire,East Wellega,exact,East Wollega,Sibu Sire,exact
+East Wollega,Wama Hagalo,ET040216,Wama Hagalo,East Wellega,exact,East Wollega,Wama Hagalo,exact
+East Wollega,Wayu Tuka,ET040206,Wayu Tuka,East Wellega,exact,East Wollega,Wayu Tuka,exact
+Guji,Adola Rede,ET041403,Adola,Guji,override,Guji,Adola Rede,exact
+Guji,Adola Woyyu,ET041403,Adola,Guji,override,Guji,Adola Town,manual
+Guji,Aga Wayu,ET041482,Aga Wayu,Guji,exact,Guji,Aga Woyu,fuzzy
+Guji,Anna Sora,ET041411,Ana Sora,Guji,fuzzy 0.93,Guji,Ana Sora,fuzzy
+Guji,Arda Jila Me'e Bokko,ET041409,Arda Jila,Guji,override,Guji,Arda Jila Mie Boko,fuzzy
+Guji,Bore,ET041402,Bore,Guji,exact,Guji,Bore,exact
+Guji,Dama,ET041408,Dama,Guji,exact,Guji,Dama,exact
+Guji,Girja,ET041410,Girja /Harenfema,Guji,override,Guji,Girja,exact
+Guji,Haro wolabu,ET041490,Haro Walabu,Guji,fuzzy 0.90,Guji,Haro Walabu,fuzzy
+Guji,Odo Shakiso,ET041405,Odo Shakiso,Guji,exact,Guji,Odo Shakiso,exact
+Guji,Seba Boru,ET041412,Saba Boru,Guji,fuzzy 0.88,Guji,Saba Boru,fuzzy
+Guji,Uraga,ET041401,Uraga,Guji,exact,Guji,Uraga,exact
+Guji,Wadera,ET041404,Wadera,Guji,exact,Guji,Wadara,fuzzy
+Holeta town,Holeta town,ET040512,Holeta town,West Shewa,city_polygon,Holeta Town,Holeta,exact
+Horo Guduru Wollega,Abay Chomen,ET041905,Abay Chomen,Horo Gudru Wellega,exact,Horro Guduru Wallaga,Abay Chomen,exact
+Horo Guduru Wollega,Abe Dongoro,ET041910,Abe Dongoro,Horo Gudru Wellega,exact,Horro Guduru Wallaga,Abe Dongoro,exact
+Horo Guduru Wollega,Amuru,ET041909,Amuru,Horo Gudru Wellega,exact,Horro Guduru Wallaga,Amuru,exact
+Horo Guduru Wollega,Chomen Guduru,ET041911,Choman Guduru,Horo Gudru Wellega,fuzzy 0.92,Horro Guduru Wallaga,Chomen Guduru,exact
+Horo Guduru Wollega,Guduru,ET041903,Guduru,Horo Gudru Wellega,exact,Horro Guduru Wallaga,Guduru,exact
+Horo Guduru Wollega,Hababo Guduru,ET041904,Ababo,Horo Gudru Wellega,override,Horro Guduru Wallaga,Hababo Guduru,exact
+Horo Guduru Wollega,Horro,ET041901,Horo,Horo Gudru Wellega,fuzzy 0.89,Horro Guduru Wallaga,Horro,exact
+Horo Guduru Wollega,Horro Bulluk,ET041912,Horo Buluk,Horo Gudru Wellega,fuzzy 0.90,Horro Guduru Wallaga,Horo Buluk,fuzzy
+Horo Guduru Wollega,Jardega Jarte,ET041908,Jarte Jardega,Horo Gudru Wellega,override,Horro Guduru Wallaga,Jardega Jarte,exact
+Horo Guduru Wollega,Jimma Geneti,ET041906,Jimma Genete,Horo Gudru Wellega,fuzzy 0.91,Horro Guduru Wallaga,Jimma Ganati,fuzzy
+Horo Guduru Wollega,Jimma Rare,ET041907,Jimma Rare,Horo Gudru Wellega,exact,Horro Guduru Wallaga,Jimma Rare,exact
+Horo Guduru Wollega,Shambu Town,ET041902,Shambu town,Horo Gudru Wellega,exact,Horro Guduru Wallaga,Shambu Town,exact
+Horo Guduru Wollega,Sulula Fincha,ET041913,Sulula Finca'a,Horo Gudru Wellega,fuzzy 0.92,Horro Guduru Wallaga,Sulula Fincha,exact
+Jimma City,Jimma City,ET040418,Jimma town,Jimma,city_polygon,Jimma Town,Jimma Town,exact
+Jimma Zone,Botor Tolay,ET040495,Botor Tolay,Jimma,exact,Jimma Zone,Botor Tolay,exact
+Jimma Zone,Chora Botor,ET040495,Botor Tolay,Jimma,override,Jimma Zone,Chora Botor,exact
+Jimma Zone,Dedo,ET040410,Dedo,Jimma,exact,Jimma Zone,Dedo,exact
+Jimma Zone,Gera,ET040408,Gera,Jimma,exact,Jimma Zone,Gera,exact
+Jimma Zone,Gomma,ET040407,Goma,Jimma,fuzzy 0.89,Jimma Zone,Gomma,exact
+Jimma Zone,Gumay,ET040416,Gumay,Jimma,exact,Jimma Zone,Gumay,exact
+Jimma Zone,Kersa,ET040405,Kersa (Jimma),Jimma,override,Jimma Zone,Kersa,exact
+Jimma Zone,Limmu Gannat town,ET040402,Limu Kosa,Jimma,override,Jimma Zone,Limu Genet Town,fuzzy_region
+Jimma Zone,Limu Kosa,ET040402,Limu Kosa,Jimma,exact,Jimma Zone,Limu Kosa,exact
+Jimma Zone,Limu seka,ET040401,Limu Seka,Jimma,exact,Jimma Zone,Limu Seka,exact
+Jimma Zone,Mana,ET040406,Mena (Jimma),Jimma,override,Jimma Zone,Mana,exact
+Jimma Zone,Mencho,ET040490,Mancho,Jimma,fuzzy 0.83,Jimma Zone,Mencho,exact
+Jimma Zone,Nedi Gibe,ET040405,Kersa (Jimma),Jimma,override,Jimma Zone,Nedhi Gibe,fuzzy
+Jimma Zone,Nonno Benja,ET040499,Nono Benja,Jimma,fuzzy 0.95,Jimma Zone,Nono Benja,fuzzy
+Jimma Zone,Omo Beyam,ET040491,Omo Beyam,Jimma,exact,Jimma Zone,Omo Beyem,fuzzy
+Jimma Zone,Omo Nadda,ET040411,Omo Nada,Jimma,fuzzy 0.93,Jimma Zone,Omo Nada,fuzzy
+Jimma Zone,Sekachokorsa,ET040409,Seka Chekorsa,Jimma,fuzzy 0.92,Jimma Zone,Seka Chokorsa,exact
+Jimma Zone,Setema,ET040413,Setema,Jimma,exact,Jimma Zone,Setema,exact
+Jimma Zone,Shebe Sombo,ET040414,Shebe Sambo,Jimma,fuzzy 0.90,Jimma Zone,Shabe Sombo,fuzzy
+Jimma Zone,Sigimo,ET040412,Sigmo,Jimma,fuzzy 0.91,Jimma Zone,Sigmo,fuzzy
+Jimma Zone,Sokoru,ET040403,Sekoru,Jimma,fuzzy 0.83,Jimma Zone,Sokoru,exact
+Modjo Town,Modjo Town,ET040797,Mojo town,East Shewa,city_polygon,Modjo Town,Modjo Town,exact
+Nekemte Town,Nekemte Town,ET040297,Nekemte town,East Wellega,city_polygon,Nekemte Town,Nekemte Town,exact
+North Shewa,Abichu Gnea,ET040609,Abichugna Gne'a,North Shewa (OR),fuzzy 0.87,North Shoa,Abichu Gnea,exact
+North Shewa,Aleltu,ET040617,Aleltu,North Shewa (OR),exact,North Shoa,Aleltu,exact
+North Shewa,Berek,ET040619,Bereh,North Shewa (OR),fuzzy 0.80,North Shoa,Berek Woreda,exact
+North Shewa,Chancho Town,ET040621,Chancho town,North Shewa (OR),exact,North Shoa,Chancho Town,exact
+North Shewa,Debre Libanos,ET040607,Debre Libanos,North Shewa (OR),exact,North Shoa,Debre Libanos,exact
+North Shewa,Degem,ET040605,Degem,North Shewa (OR),exact,North Shoa,Degem,exact
+North Shewa,Dera,ET040602,Dera (OR),North Shewa (OR),fuzzy 0.80,North Shoa,Dera,exact
+North Shewa,Fiche Town,ET040613,Fiche town,North Shewa (OR),exact,North Shoa,Fitche Town,fuzzy
+North Shewa,Gerba Guracha,ET040616,Garba Guracha,North Shewa (OR),fuzzy 0.92,North Shoa,Garba Guracha Town,fuzzy
+North Shewa,Girar Jarso,ET040606,Gerar Jarso,North Shewa (OR),fuzzy 0.90,North Shoa,Girar Jarso,exact
+North Shewa,Hidabu Abote,ET040603,Hidabu Abote,North Shewa (OR),exact,North Shoa,Hidabu Abote,exact
+North Shewa,Jida,ET040615,Jida,North Shewa (OR),exact,North Shoa,Jida,exact
+North Shewa,Kimbibit,ET040610,Kimbibit,North Shewa (OR),exact,North Shoa,Kimbibit,exact
+North Shewa,Kuyu,ET040604,Kuyu,North Shewa (OR),exact,North Shoa,Kuyu,exact
+North Shewa,Mulo,ET040622,Mulo,North Shewa (OR),exact,North Shoa,Mulo Woreda,exact
+North Shewa,Sululta,ET040620,Sululta (OR),North Shewa (OR),fuzzy 0.88,North Shoa,Sululta Woreda,exact
+North Shewa,Wara Jarso,ET040601,Wara Jarso,North Shewa (OR),exact,North Shoa,Wera Jarso,fuzzy
+North Shewa,Wuchale,ET040608,Wuchale,North Shewa (OR),exact,North Shoa,Wuchale,exact
+North Shewa,Yaya Gulele,ET040614,Yaya Gulele,North Shewa (OR),exact,North Shoa,Yaya Gulale,fuzzy
+Sendafa Beke Town,Sendafa Beke Town,ET040623,Sendafa town,North Shewa (OR),city_polygon,Sendafa Beke Town,Sendafa Beke Town,exact
+Shaggar City,Aba Gada,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Aba Gada,exact
+Shaggar City,Akako Mana Abichu,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Akako Mana Abichu,exact
+Shaggar City,Ane Dima,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Ane Dima,exact
+Shaggar City,Bero,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Bero,exact
+Shaggar City,Chafe,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Chafe,exact
+Shaggar City,Chafe keribu,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Chafe Keribu,exact
+Shaggar City,Dalati,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Dalati,exact
+Shaggar City,Dale Lagadadi,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Dale Lagadadi,exact
+Shaggar City,Dambal Tafo,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Dambal Tafo,exact
+Shaggar City,Dire Sokoru,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Dire Sokoru,exact
+Shaggar City,Egdu Ilala,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Egdu Ilala,exact
+Shaggar City,Eka Tafo,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Eka Tafo,exact
+Shaggar City,Endode,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Endode,exact
+Shaggar City,Gafersa Goro,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Gafersa Goro,exact
+Shaggar City,Geda Faji,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Geda Faji,exact
+Shaggar City,Gefersa Burayu,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Gefersa Burayu,exact
+Shaggar City,Gefersa Guje,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Gefersa Guje,exact
+Shaggar City,Gelan,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Gelan,exact
+Shaggar City,Gelan Arebsa,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Gelan Arebsa,exact
+Shaggar City,Gelan Guda,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Gelan Guda,exact
+Shaggar City,Gudu,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Gudu,exact
+Shaggar City,Keta,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Keta,exact
+Shaggar City,Kolobo,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Kolobo,exact
+Shaggar City,Kura Jida,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Kura Jida,exact
+Shaggar City,lakule Geja,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Lakule Geja,exact
+Shaggar City,Melka Gefersa,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Melka Gefersa,exact
+Shaggar City,Meta,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Meta,exact
+Shaggar City,Mogle,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Mogle,exact
+Shaggar City,Muda Furi,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Muda Furi,exact
+Shaggar City,Nono,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Nono,exact
+Shaggar City,Sida Awash,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Sida Awash,exact
+Shaggar City,Tufa Muna,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Tufa Muna,exact
+Shaggar City,Tulu Dimtu,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Tulu Dimtu,exact
+Shaggar City,Walgaho Lagabari,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Walgaho Lagabari,exact
+Shaggar City,Wasserbi,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Wasserbi,exact
+Shaggar City,Wodessa,ET0420,Shager City (whole city),Shager City,city_zone,Shaggar City,Wodessa,exact
+Shano Town,Shano Town,ET040611,Sheno town,North Shewa (OR),city_polygon,Sheno Town,Sheno Town,fuzzy
+Shashamane City,Alelu,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Alelu,exact
+Shashamane City,Alge Rima,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Alge Rima,exact
+Shashamane City,Awasho,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Awasho,exact
+Shashamane City,Bulchana,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Bulchana,exact
+Shashamane City,Bute Filicha,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Bute Filicha,exact
+Shashamane City,Dida Boqe,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Dida Boqe,exact
+Shashamane City,Habas,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Habas,exact
+Shashamane City,Ido Lencha,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Ido Lencha,exact
+Shashamane City,Kerara Filicha,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Kerara Filicha,exact
+Shashamane City,Meja Dema,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Meja Dema,exact
+Shashamane City,Melka Bedesa,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Melka Bedesa,exact
+Shashamane City,Toga,ET041711,Shashemene town,West Arsi,city_polygon,Shashemene City,Toga,exact
+Shekiso Town,ShakisoTown,ET041499,Shakiso town,Guji,city_polygon,Shakiso Town,Shakiso,fuzzy
+South West Shewa,Ameya,ET041301,Ameya,South West Shewa,exact,South West Shewa,Ameya,exact
+South West Shewa,Becho,ET041309,Becho (SW Shewa),South West Shewa,override,South West Shewa,Bacho,fuzzy
+South West Shewa,Dawo,ET041304,Dawo,South West Shewa,exact,South West Shewa,Dawo,exact
+South West Shewa,Gooroo,ET041312,Goro (SW Shewa),South West Shewa,override,South West Shewa,Goro,fuzzy
+South West Shewa,Ilu,ET041305,Ilu,South West Shewa,exact,South West Shewa,Elu,fuzzy_region
+South West Shewa,Kersa Malima,ET041307,Kersana Malima,South West Shewa,fuzzy 0.92,South West Shewa,Kersa Malima,exact
+South West Shewa,Saden Sodo,ET041310,Seden Sodo,South West Shewa,fuzzy 0.89,South West Shewa,Saden Sodo,exact
+South West Shewa,Sebeta,ET041306,Sebeta Hawas,South West Shewa,override,South West Shewa,Sebeta Hawas,fuzzy_region
+South West Shewa,Sodo Dachi,ET041314,Sodo Daci,South West Shewa,fuzzy 0.94,South West Shewa,Sodo Dachi,exact
+South West Shewa,Tole,ET041308,Tole,South West Shewa,exact,South West Shewa,Tole,exact
+South West Shewa,Woliso,ET041311,Woliso town,South West Shewa,exact,South West Shewa,Waliso Rural,fuzzy
+South West Shewa,Wonchi,ET041302,Wenchi,South West Shewa,fuzzy 0.83,South West Shewa,Wonchi,exact
+West Arsi,Adaba,ET041710,Adaba,West Arsi,exact,West Arsi,Adaba,exact
+West Arsi,Dodola R,ET041707,Dodola,West Arsi,fuzzy 0.92,West Arsi,Dodola R,exact
+West Arsi,Gedeb Hasasa,ET041706,Gedeb Asasa,West Arsi,fuzzy 0.95,West Arsi,Gedeb Hasasa,exact
+West Arsi,Heben Arsi,ET041783,Heban Arsi,West Arsi,fuzzy 0.89,West Arsi,Heben Arsi,exact
+West Arsi,Kofele Rural,ET041704,Kofele,West Arsi,exact,West Arsi,Kofele Rural,manual
+West Arsi,Kofele Town,ET041704,Kofele,West Arsi,exact,West Arsi,Kofele Town,exact
+West Arsi,Kokosa,ET041708,Kokosa,West Arsi,exact,West Arsi,Kokosa,exact
+West Arsi,Kore,ET041705,Kore,West Arsi,exact,West Arsi,Kore,exact
+West Arsi,N/Arsi Rural,ET041703,Arsi Negele,West Arsi,override,West Arsi,Negele Arsi Rural,manual
+West Arsi,N/Arsi Town,ET041703,Arsi Negele,West Arsi,override,West Arsi,Negele Arsi Town,manual
+West Arsi,Nensebo,ET041709,Nenesebo,West Arsi,fuzzy 0.93,West Arsi,Nensebo,exact
+West Arsi,Shalla,ET041702,Shala,West Arsi,fuzzy 0.91,West Arsi,Shalla,exact
+West Arsi,Shashemene,ET041711,Shashemene town,West Arsi,exact,West Arsi,Shashemene,exact
+West Arsi,Siraro,ET041701,Siraro,West Arsi,exact,West Arsi,Siraro,exact
+West Arsi,Wondo,ET041797,Wondo,West Arsi,exact,West Arsi,Wondo,exact
+West Shewa,Abuna Gindeberet,ET040516,Abuna Ginde Beret,West Shewa,exact,West Shewa,Abuna Gindebert,fuzzy
+West Shewa,Adea berga,ET040513,Adda Berga,West Shewa,fuzzy 0.89,West Shewa,Adea Berga,exact
+West Shewa,Ambo,ET040503,Ambo Zuria,West Shewa,exact,West Shewa,Ambo,exact
+West Shewa,Bako Tibe,ET040506,Bako Tibe,West Shewa,exact,West Shewa,Bako Tibe,exact
+West Shewa,Chelia,ET040505,Cheliya,West Shewa,fuzzy 0.92,West Shewa,Chelia,exact
+West Shewa,Chobi,ET040592,Cobi,West Shewa,fuzzy 0.89,West Shewa,Chobi,exact
+West Shewa,Dano,ET040507,Dano,West Shewa,exact,West Shewa,Dano,exact
+West Shewa,Dendi,ET040510,Dendi,West Shewa,exact,West Shewa,Dendi,exact
+West Shewa,Dire Enchini,ET040509,Tikur Enchini,West Shewa,override,West Shewa,Dire Inchinni,fuzzy
+West Shewa,Ejere,ET040511,Ejere /Addis Alem,West Shewa,override,West Shewa,Ejere,exact
+West Shewa,Ejersa lafo,ET040590,Ejersa Lafo,West Shewa,exact,West Shewa,Ejersa Lafo,exact
+West Shewa,Gindeberet,ET040501,Ginde Beret,West Shewa,exact,West Shewa,Gindeberet,exact
+West Shewa,Ilfata,ET040519,Ifata,West Shewa,fuzzy 0.91,West Shewa,Ilfata,exact
+West Shewa,Ilu Gelan,ET040500,Illu Galan,West Shewa,fuzzy 0.82,West Shewa,Ilu Gelan,exact
+West Shewa,Jeldu,ET040502,Jeldu,West Shewa,exact,West Shewa,Jeldu,exact
+West Shewa,Jibat,ET040518,Jibat,West Shewa,exact,West Shewa,Jibat,exact
+West Shewa,Liban Jawi,ET040597,Liban Jawi,West Shewa,exact,West Shewa,Liben Jawi,fuzzy
+West Shewa,Meta Robi,ET040514,Meta Robi,West Shewa,exact,West Shewa,Meta Robi,exact
+West Shewa,Meta Welkite,ET040594,Meta Walkite,West Shewa,fuzzy 0.91,West Shewa,Meta Wekite,fuzzy
+West Shewa,Mida kegn,ET040504,Mida Kegn,West Shewa,exact,West Shewa,Mida Kegn,exact
+West Shewa,Nono,ET040508,Nono,West Shewa,exact,West Shewa,Nono,exact
+West Shewa,Toke Kutaye,ET040517,Toke Kutaye,West Shewa,exact,West Shewa,Toke Kutaye,exact
+West Shewa,Wolmera,ET040520,Welmera,West Shewa,fuzzy 0.86,West Shewa,Welmera,fuzzy
+Woliso Town,Woliso T own,ET041311,Woliso town,South West Shewa,city_polygon,Woliso Town,Woliso Town,fuzzy
