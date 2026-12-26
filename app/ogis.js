@@ -28,13 +28,14 @@
     var U = {}; D.units.forEach(function (u) { U[u.id] = u; });
     var zonesAll = []; D.units.forEach(function (u) { u.zones.forEach(function (z) { if (zonesAll.indexOf(z) < 0) zonesAll.push(z); }); });
     zonesAll.sort();
-    var S = { ind: D.meta.campaignStarted ? 'cov' : 'delivPct', day: Math.max(0, lastDay()), zone: '', sel: null, labels: true };
+    var S = { ind: D.meta.adminReported ? 'cov' : (D.meta.campaignStarted ? 'reachPct' : 'delivPct'), day: Math.max(0, lastDay()), zone: '', sel: null, labels: true, alerts: true };
     readHash();
 
     // ---------------------------------------------------------------- helpers
     function lastDay() {                       // last campaign day with any data
       var n = -1;
-      D.units.forEach(function (u) { (u.v.cov || []).forEach(function (x, i) { if (x != null && i > n) n = i; }); });
+      D.indicators.forEach(function (ind) { if (ind.kind !== 'daily') return;
+        D.units.forEach(function (u) { (u.v[ind.key] || []).forEach(function (x, i) { if (x != null && i > n) n = i; }); }); });
       return n;
     }
     function val(u, key, day) {
@@ -46,8 +47,22 @@
       if (x == null) return '–';
       if (ind.scale === 'category') return (ind.categoryLabels && ind.categoryLabels[x]) || String(x);
       var s = typeof x === 'number' ? (Math.abs(x) >= 1000 ? Math.round(x).toLocaleString() : (Math.round(x * 10) / 10)) : x;
-      return s + (ind.unit === '%' ? '%' : (ind.unit ? ' ' + ind.unit : ''));
+      var un = ind.unit === 'cases' && x === 1 ? 'case' : ind.unit === 'children' && x === 1 ? 'child' : ind.unit;
+      return s + (ind.unit === '%' ? '%' : (un ? ' ' + un : ''));
     }
+    var BRK = {};
+    function nice(x) { if (x < 10) return Math.round(x); var p = Math.pow(10, Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; }
+    function breaks(ind, day) {                // fixed breaks, or 5 quantile classes for 'graduated' counts
+      if (ind.scale !== 'graduated') return ind.breaks;
+      day = day == null ? S.day : day;
+      var k = ind.key + '|' + day; if (BRK[k]) return BRK[k];
+      var xs = D.units.map(function (u) { return val(u, ind.key, day); }).filter(function (x) { return x != null && x > 0; }).sort(function (a, b) { return a - b; });
+      var b = [];
+      if (xs.length >= 5) [0.2, 0.4, 0.6, 0.8].forEach(function (q) { var v = nice(xs[Math.floor(q * (xs.length - 1))]); if (v > 0 && b.indexOf(v) < 0 && (!b.length || v > b[b.length - 1])) b.push(v); });
+      else if (xs.length) b = [nice(xs[0]) || 1];
+      return (BRK[k] = b.length ? b : [1]);
+    }
+    function colorsFor(ind, b) { var c = ind.colors; return c.slice(c.length - b.length - 1); }
     function cls(x, ind, day) {               // -> {i: class index, c: colour, l: label}
       if (x == null) return { i: -1, c: NODATA, l: 'No data' };
       if (ind.scale === 'category') return { i: String(x), c: (ind.categories || {})[x] || '#999', l: fmt(x, ind) };
@@ -56,19 +71,22 @@
         var k = x < e - 15 ? 0 : x < e ? 1 : 2;
         return { i: k, c: ind.colors[k], l: ['More than 15 pts below expected', 'Below expected', 'On track (≥ ' + e + '%)'][k] };
       }
-      var b = ind.breaks, k = 0; while (k < b.length && x >= b[k]) k++;
-      return { i: k, c: ind.colors[k], l: binLabel(ind, k) };
+      var b = breaks(ind, day), k = 0; while (k < b.length && x >= b[k]) k++;
+      return { i: k, c: colorsFor(ind, b)[k], l: binLabel(ind, k, b) };
     }
-    function binLabel(ind, k) {
-      var b = ind.breaks, u = ind.unit === '%' ? '%' : '';
-      if (k === 0) return '< ' + b[0] + u;
-      if (k === b.length) return '≥ ' + b[b.length - 1] + u;
-      return b[k - 1] + '–' + b[k] + u;
+    function binLabel(ind, k, b) {
+      b = b || breaks(ind); var u = ind.unit === '%' ? '%' : '', n = function (x) { return Number(x).toLocaleString(); };
+      if (ind.scale === 'bins' && b[0] === 1 && k === 0) return 'None reported';
+      if (k === 0) return '< ' + n(b[0]) + u;
+      if (k === b.length) return '≥ ' + n(b[b.length - 1]) + u;
+      if (ind.scale === 'bins' && ind.unit !== '%') return b[k] - b[k - 1] === 1 ? n(b[k - 1]) : n(b[k - 1]) + '–' + n(b[k] - 1);
+      return n(b[k - 1]) + '–' + n(b[k]) + u;
     }
     function legendItems(ind) {
       if (ind.scale === 'category') return Object.keys(ind.categories).map(function (k) { return { i: k, c: ind.categories[k], l: (ind.categoryLabels || {})[k] || k }; });
       if (ind.scale === 'vsExpected') { var e = D.meta.covBar[S.day]; return [{ i: 2, c: ind.colors[2], l: 'On track (≥ ' + e + '% expected by ' + D.days[S.day] + ')' }, { i: 1, c: ind.colors[1], l: 'Below expected' }, { i: 0, c: ind.colors[0], l: 'More than 15 pts below' }]; }
-      var it = ind.colors.map(function (c, k) { return { i: k, c: c, l: binLabel(ind, k) }; });
+      if (ind.scale === 'graduated' && !D.units.some(function (u) { return val(u, ind.key) != null; })) return [];
+      var b = breaks(ind), it = colorsFor(ind, b).map(function (c, k) { return { i: k, c: c, l: binLabel(ind, k, b) }; });
       return ind.better === 'high' || ind.better === 'none' ? it.reverse() : it;
     }
     function badness(u, ind) {                 // larger = needs attention first
@@ -104,6 +122,23 @@
       L.marker(c, { interactive: false, icon: L.divIcon({ className: 'ogis-lbl', html: '<span>' + esc(l.feature.properties.name.replace(/ town$/i, '')) + '</span>', iconSize: null }) }).addTo(labelLayer);
     });
     map.on('zoomend', function () { var z = map.getZoom(); map.getContainer().classList.toggle('ogis-lbl-hide', !S.labels || z < 8); });
+    // AFP / AEFI alert markers (one marker per area with at least one case up to the chosen day)
+    var alertLayer = L.layerGroup().addTo(map), CENTER = {};
+    unitLayer.eachLayer(function (l) { var c; try { c = l.getCenter(); } catch (e) { c = l.getBounds().getCenter(); } CENTER[l.feature.properties.id] = c; });
+    function drawAlerts() {
+      alertLayer.clearLayers();
+      if (!S.alerts) return 0;
+      var n = 0;
+      D.units.forEach(function (u) {
+        var a = val(u, 'afp') || 0, e = val(u, 'aefi') || 0; if (!(a || e) || !CENTER[u.id]) return; n++;
+        var h = (a ? '<span class="afp">AFP ' + a + '</span>' : '') + (e ? '<span class="aefi">AEFI ' + e + '</span>' : '');
+        L.marker(CENTER[u.id], { zIndexOffset: 1000, icon: L.divIcon({ className: 'ogis-alert', html: h, iconSize: null }) })
+          .bindTooltip('<b>' + esc(u.name) + '</b><br>' + (a ? 'AFP cases: <b>' + a + '</b>' + (val(u, 'afpD') ? ' (' + val(u, 'afpD') + ' new on ' + D.days[S.day] + ')' : '') + '<br>' : '') +
+            (e ? 'AEFI cases: <b>' + e + '</b>' + (val(u, 'aefiD') ? ' (' + val(u, 'aefiD') + ' new on ' + D.days[S.day] + ')' : '') : '') + '<br><span class="z">cumulative to ' + D.days[S.day] + '</span>', { className: 'ogis-tip', direction: 'top' })
+          .on('click', function () { select(u.id, true); }).addTo(alertLayer);
+      });
+      return n;
+    }
     function fitAll() { map.fitBounds(unitLayer.getBounds(), window.innerWidth > 700 ? { paddingTopLeft: [360, 10], paddingBottomRight: [20, 10] } : { padding: [10, 10] }); }
     fitAll();
 
@@ -142,7 +177,7 @@
       return '<optgroup label="' + esc(g) + '">' + D.indicators.filter(function (i) { return i.group === g; }).map(function (i) { return '<option value="' + i.key + '">' + esc(i.label) + '</option>'; }).join('') + '</optgroup>';
     }).join('');
     var badge = D.meta.demo ? '<span class="b demo">DEMO DATA – simulated, not real</span>' :
-      (D.meta.campaignStarted ? '<span class="b live">Campaign data</span>' : '<span class="b pre">Pre-campaign: campaign layers fill from ' + esc(D.meta.round.campaign_start) + '</span>');
+      (D.meta.campaignStarted ? '<span class="b live">Campaign data</span>' + (D.meta.adminReported ? '' : '<span class="b pre">Admin tally not yet reported for Oromia: coverage, vaccinated, zero-dose / under-immunized and AFP / AEFI layers fill when it arrives</span>') : '<span class="b pre">Pre-campaign: campaign layers fill from ' + esc(D.meta.round.campaign_start) + '</span>');
     P.innerHTML =
       '<div class="hd"><button class="tg" title="Hide / show panel">☰</button><div><div class="t">' + esc(D.meta.title) + '</div>' +
       '<div class="s">Data: ' + esc(D.meta.processedAt) + ' · ' + D.meta.woredas + ' woredas · ' + D.units.length + ' map areas</div>' + badge + '</div></div>' +
@@ -154,6 +189,7 @@
       D.units.map(function (u) { return '<option value="' + esc(u.name) + '">'; }).join('') +
       D.units.map(function (u) { return u.woredas.filter(function (w) { return w !== u.name; }).map(function (w) { return '<option value="' + esc(w) + '">' + esc(u.name) + '</option>'; }).join(''); }).join('') + '</datalist>' +
       '<div class="lg" id="o-legend"></div>' +
+      '<label class="chk"><input type="checkbox" id="o-alerts" checked> Show AFP / AEFI alert markers <span id="o-nal"></span></label>' +
       '<div class="al"><div class="alh">Needs attention first <span id="o-alc"></span></div><ol id="o-list-act"></ol></div>' +
       '<div class="btns"><button id="o-lbl">Labels</button><button id="o-reset">Reset view</button><button id="o-share">Copy link</button></div>' +
       '</div>';
@@ -170,6 +206,7 @@
       var u = D.units.filter(function (u) { return u.name.toLowerCase() === q || u.woredas.some(function (w) { return w.toLowerCase() === q; }); })[0];
       if (u) select(u.id, true);
     };
+    $('o-alerts').onchange = function () { S.alerts = this.checked; refresh(); };
     $('o-lbl').onclick = function () { S.labels = !S.labels; map.fire('zoomend'); };
     $('o-reset').onclick = function () { S.zone = ''; $('o-zone').value = ''; select(null); fitAll(); refresh(); };
     $('o-share').onclick = function () {
@@ -198,8 +235,16 @@
         return '<tr' + (ind.key === S.ind ? ' class="cur"' : '') + '><td>' + esc(ind.label) + (ind.kind === 'daily' ? '' : ' <span class="z">(pre-campaign)</span>') + '</td><td><span class="sw" style="background:' + c.c + '"></span>' + fmt(x, ind) + '</td></tr>';
       }).join('');
       var act = (u.action || [])[S.day];
+      var n = function (x) { return x == null ? '–' : Math.round(x).toLocaleString(); }, pc = function (x) { return x == null ? '' : ' <b>(' + x + '%)</b>'; };
+      var adm = val(u, 'vaxCum') != null ? '<table class="adm"><tr><th></th><th>Vaccinated</th><th>Target</th></tr>' +
+        '<tr><td>' + esc(D.days[S.day]) + ' (daily)</td><td>' + n(val(u, 'vaxDay')) + '</td><td>' + n(val(u, 'tgtDay')) + pc(val(u, 'covDay')) + '</td></tr>' +
+        '<tr><td>Cumulative</td><td>' + n(val(u, 'vaxCum')) + '</td><td>' + n(u.v.tgt) + pc(val(u, 'cov')) + '</td></tr>' +
+        '<tr><td>Zero-dose found</td><td>' + n(val(u, 'zdVax')) + '</td><td>of ' + n(val(u, 'zerodose')) + ' found</td></tr>' +
+        '<tr><td>Under-immunized found</td><td>' + n(val(u, 'uvcVax')) + '</td><td>of ' + n(val(u, 'undervax')) + ' found</td></tr></table>' +
+        ((val(u, 'afp') || val(u, 'aefi')) ? '<div class="act alrt"><b>Alerts to ' + esc(D.days[S.day]) + ':</b> AFP ' + (val(u, 'afp') || 0) + ' · AEFI ' + (val(u, 'aefi') || 0) + '</div>' : '')
+        : '<div class="z">Target 0-59 months: ' + n(u.v.tgt) + ' (admin tally not reported yet)</div>';
       I.innerHTML = '<button class="x">×</button><div class="t">' + esc(u.name) + '</div><div class="z">' + esc(u.zones.join(', ')) + ' · ' + u.hfs + ' health facilities</div>' +
-        (act ? '<div class="act"><b>Action (' + D.days[S.day] + '):</b> ' + esc(act) + '</div>' : '') +
+        adm + (act ? '<div class="act"><b>Action (' + D.days[S.day] + '):</b> ' + esc(act) + '</div>' : '') +
         (IND[S.ind].kind === 'daily' ? '<div class="sp"><div class="z">' + esc(IND[S.ind].label) + ' by day</div>' + spark(u, S.ind) + '</div>' : '') +
         '<table>' + rows + '</table>' +
         (u.woredas.length > 1 || u.woredas[0] !== u.name ? '<div class="z wl"><b>Dashboard woredas in this area (' + u.woredas.length + '):</b> ' + esc(u.woredas.join(', ')) + '</div>' : '') +
@@ -224,6 +269,9 @@
       $('o-day').disabled = ind.kind !== 'daily';
       $('o-help').textContent = ind.help || '';
       unitLayer.setStyle(style);
+      var nal = drawAlerts();
+      var totA = 0, totE = 0; D.units.forEach(function (u) { totA += val(u, 'afp') || 0; totE += val(u, 'aefi') || 0; });
+      $('o-nal').textContent = '(' + totA + ' AFP, ' + totE + ' AEFI to ' + D.days[S.day] + ')';
       var shown = D.units.filter(inZone);
       // legend with counts (click a class to highlight it)
       var counts = {}; shown.forEach(function (u) { var c = cls(val(u, S.ind), ind); counts[c.i] = (counts[c.i] || 0) + 1; });
@@ -237,7 +285,7 @@
         el.onmouseleave = function () { unitLayer.setStyle(style); };
       });
       // action list: worst first
-      var ranked = shown.filter(function (u) { return val(u, S.ind) != null; }).sort(function (a, b) { return badness(b, ind) - badness(a, ind); }).slice(0, 12);
+      var ranked = shown.filter(function (u) { var x = val(u, S.ind); return x != null && !(ind.better === 'low' && ind.unit !== '%' && x === 0); }).sort(function (a, b) { return badness(b, ind) - badness(a, ind); }).slice(0, 12);
       var noRank = ind.scale === 'category' && ind.better === 'none';
       P.querySelector('.alh').firstChild.textContent = ind.better === 'none' ? 'Largest first ' : 'Needs attention first ';
       P.querySelector('.al').style.display = noRank ? 'none' : '';

@@ -31,10 +31,13 @@ oromia_r2/
 | Readiness | Vaccine delivered, % of allocation (bOPV + nOPV2 vials) | below 50% red, 50–90% amber, 90% and above green |
 | Readiness | Vials allocated · teams planned | light to dark |
 | Readiness | Supply hub catchment (Adama, Nekemte, Jimma, A.A-1, A.A-2, Negele Borena, Hawassa…) | one colour per hub |
-| Coverage | Admin coverage (cumulative) compared with the expected curve for that day (25/50/75/95/100%) | more than 15 points behind red, behind amber, on track green |
+| Coverage | Daily coverage: children vaccinated that day ÷ that day's target (total target ÷ 4) | below 80% red, 80–99% amber, 100% and above green |
+| Coverage | Cumulative coverage: children vaccinated so far ÷ total target, compared with the expected curve for that day (25/50/75/95/100%) | more than 15 points behind red, behind amber, on track green |
+| Children vaccinated | Number vaccinated that day · number vaccinated cumulative (graduated fill) | 5 classes, each holding a fifth of the woredas for the chosen day |
 | Quality | Teams supervised, % of planned | below 25% red, 25–50% amber, 50% and above green |
 | Quality | Independent monitoring, missed in-house and out-of-house % | below 5% green, 5–10% amber, 10% and above red |
-| Quality | Wastage % · refusals · zero-dose children found | thresholds in `indicators.json` |
+| Quality | Wastage % · refusals · zero-dose children found · under-immunized children found | thresholds in `indicators.json` |
+| Alerts | AFP cases and AEFI cases reported by teams (cumulative), plus alert markers on every map | any case = coloured; markers show the count per area |
 | Action | Dashboard priority level (1–4) and its action text | level 1 dark red to level 4 green |
 
 What you can do on the page:
@@ -43,11 +46,13 @@ What you can do on the page:
 - Search for a woreda by name. Dashboard names work too, such as town and kebele units.
 - Use the legend: each class shows its count, and hovering over a class highlights those woredas.
 - Use the **Needs attention first** list: it shows the 12 worst areas for the chosen indicator and day. Click one to zoom to it.
-- Click any area for its panel: zone, number of health facilities, the action for that day, a day-by-day trend line (coverage shows the expected curve as a dashed line), every indicator with its colour, and the dashboard woredas inside the area.
+- Click any area for its panel. It shows a small table: vaccinated against target for the day and cumulatively, zero-dose and under-immunized children found and how many were vaccinated, and AFP / AEFI alerts. Below that: zone, number of health facilities, the action for that day, a day-by-day trend line (coverage shows the expected curve as a dashed line), every indicator with its colour, and the dashboard woredas inside the area.
 - Copy a link: the address keeps the indicator, day, zone and selected area. Paste it in a WhatsApp or Telegram message and the other person opens the same view.
 - Switch the basemap (light grey, OpenStreetMap or satellite), show or hide labels, go fullscreen, or use your location.
 - Phones: the control panel folds into a bar at the bottom.
 - Oromia woredas not in round 2 show in grey.
+
+**Days not reported yet stay empty.** The dashboard repeats the latest cumulative figures on future days. The build only shows days that have actually been reported, so Day 2 stays blank until Day 2 data arrives.
 
 **Before 25 Dec** the dashboard has no daily results, so the coverage, quality and action layers show "No data" and a *Pre-campaign* badge. The readiness layers already work.
 `demo.html` uses **simulated** numbers to show how the campaign layers will look. It carries a yellow "DEMO DATA" badge, and its numbers must not be used for decisions.

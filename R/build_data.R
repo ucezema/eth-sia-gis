@@ -54,6 +54,12 @@ if (length(unmapped)) message("WARNING - woredas not in the crosswalk: ", paste(
 dist0 <- Filter(function(r) r$region == REGION, D$distribution$records)
 names(dist0) <- sapply(dist0, function(r) key(r$zone, r$woreda))
 dist <- setNames(lapply(seq_len(nrow(xw)), function(i) dist0[[key(xw$dist_zone[i], xw$dist_woreda[i])]]), key(xw$zone, xw$woreda))
+# The dashboard repeats the latest cumulative values on days not reached yet. A day counts as reported once any
+# woreda (any region) has a daily tally / monitoring value for it, or 5% of woredas have supervision visits.
+cnt <- function(i, f) sum(sapply(D$woredas, function(w) !is.null(w$d) && i <= length(w$d) && is.numeric(w$d[[i]][[f]])))
+rep_day <- sapply(seq_len(nd), function(i) cnt(i, "vaxD") + cnt(i, "imInD") + cnt(i, "imOutD") > 0 || cnt(i, "supTeamsD") >= 0.05 * length(D$woredas))
+LAST <- if (any(rep_day)) max(which(rep_day)) else 0      # 1-based; 0 = nothing reported yet
+ok_day <- seq_len(nd) <= LAST
 hfn <- table(sapply(Filter(function(h) h$region == REGION, D$hfMaster), function(h) key(h$zone, h$woreda)))
 
 # ---------------------------------------------------------------- group dashboard woredas into map units
@@ -74,27 +80,40 @@ for (pc in unique(na.omit(upc))) {
   v$hub <- if (length(hubs)) names(sort(table(hubs), decreasing = TRUE))[1] else NA
   day <- function(w, i) if (!is.null(w$d) && i <= length(w$d)) w$d[[i]] else list()
   dd <- function(f) lapply(seq_len(nd), function(i) sapply(ws, function(w) num(day(w, i)[[f]])))
-  v$cov <- sapply(dd("cov"), wmean, w = teams)
-  v$imIn <- sapply(dd("imIn"), wmean, w = teams)
-  v$imOut <- sapply(dd("imOut"), wmean, w = teams)
-  v$wast <- sapply(dd("wast"), wmean, w = teams)
-  v$ref <- sapply(dd("ref"), ssum)
-  v$zerodose <- sapply(dd("zerodose"), ssum)
-  v$reachPct <- sapply(seq_len(nd), function(i) {
+  cut <- function(x, ok = ok_day) { x[!ok] <- NA; x }
+  tg <- sapply(ws, function(w) nn(w$tgt)); v$tgt <- if (sum(tg, na.rm = TRUE) > 0) sum(tg, na.rm = TRUE) else NA
+  v$vaxCum <- cut(sapply(dd("vax"), ssum))
+  v$vaxDay <- cut(sapply(dd("vaxD"), ssum), ok_day & !is.na(v$vaxCum))
+  v$tgtDay <- round(sapply(dd("tgtD"), function(x) sum(x, na.rm = TRUE)))
+  v$tgtDay[v$tgtDay == 0] <- NA
+  # cumulative coverage = vaccinated so far / total target; daily coverage = vaccinated that day / daily target
+  v$cov <- ifelse(is.na(v$vaxCum), NA, round(100 * v$vaxCum / v$tgt, 1))
+  v$covDay <- ifelse(is.na(v$vaxCum) | is.na(v$tgtDay), NA, round(100 * ifelse(is.na(v$vaxDay), 0, v$vaxDay) / v$tgtDay, 1))
+  adm <- ok_day & !is.na(v$vaxCum)
+  v$imIn <- cut(sapply(dd("imIn"), wmean, w = teams))
+  v$imOut <- cut(sapply(dd("imOut"), wmean, w = teams))
+  v$wast <- cut(sapply(dd("wast"), wmean, w = teams), adm)
+  for (f in c("ref", "zerodose", "zdVax", "undervax", "uvcVax", "afp", "aefi", "afpD", "aefiD")) v[[f]] <- cut(sapply(dd(f), ssum), adm)
+  v$reachPct <- cut(sapply(seq_len(nd), function(i) {
     rs <- lapply(ws, function(w) day(w, i)$reach)
     a <- sum(sapply(rs, function(r) if (length(r) == 2 && !is.null(r[[1]])) r[[1]] else 0))
     b <- sum(sapply(rs, function(r) if (length(r) == 2 && !is.null(r[[2]])) r[[2]] else 0))
     has <- any(sapply(ws, function(w) { d <- day(w, i); (!is.null(d$supD) && d$supD > 0) || !is.null(d$sup) }))
-    if (b > 0 && has) round(100 * a / b, 1) else NA })
-  pr <- lapply(seq_len(nd), function(i) lapply(ws, function(w) day(w, i)$priority))
+    if (b > 0 && has) round(100 * a / b, 1) else NA }))
+  pr <- lapply(seq_len(nd), function(i) if (i <= LAST) lapply(ws, function(w) day(w, i)$priority) else list())
   v$priority <- sapply(pr, function(ps) { lv <- unlist(lapply(ps, function(p) if (!is.null(p$level) && p$level > 0) p$level)); if (length(lv)) min(lv) else NA })
   action <- lapply(pr, function(ps) { a <- unique(unlist(lapply(ps, function(p) if (!is.null(p$action) && nzchar(p$action)) p$action))); if (length(a)) paste(a, collapse = "; ") else NA })
   if (DEMO) {                                  # simulated values, never published as real data
     pace <- runif(1, .75, 1.12); imb <- runif(1, 0, 9); sup <- runif(1, .25, 1)
-    v$cov <- round(pmin(110, covBar * pace + runif(nd, -6, 6)), 1)
+    v$cov <- cummax(round(pmin(110, covBar * pace + runif(nd, -6, 6)), 1))
+    T <- if (is.na(v$tgt)) 5000 else v$tgt; td <- ifelse(is.na(v$tgtDay), T / 4, v$tgtDay)
+    v$vaxCum <- round(v$cov * T / 100); v$vaxDay <- c(v$vaxCum[1], diff(v$vaxCum)); v$covDay <- round(100 * v$vaxDay / td, 1)
     v$imIn <- round(pmax(0, imb + runif(nd, -2, 3)), 1); v$imOut <- round(pmax(0, imb * 1.3 + runif(nd, -2, 4)), 1)
     v$wast <- round(runif(nd, 5, 26), 1); v$reachPct <- round(pmin(100, sup * 60 * seq_len(nd) / nd + runif(nd, 0, 10)), 1)
     v$ref <- cumsum(sample(c(0, 0, 1, 3, 8, 20), nd, TRUE)); v$zerodose <- cumsum(sample(c(0, 2, 5, 15, 40), nd, TRUE))
+    v$undervax <- cumsum(sample(c(0, 3, 10, 25, 60), nd, TRUE))
+    v$zdVax <- round(v$zerodose * .9); v$uvcVax <- round(v$undervax * .92)
+    v$afpD <- as.numeric(runif(nd) < .03); v$aefiD <- as.numeric(runif(nd) < .02); v$afp <- cumsum(v$afpD); v$aefi <- cumsum(v$aefiD)
     v$priority <- ifelse(v$cov < covBar - 15 | v$imIn > 10, 1, ifelse(v$cov < covBar - 5, 2, ifelse(v$cov < covBar | v$imIn > 5, 3, 4)))
     v$delivPct <- round(sample(c(runif(1, 30, 89), runif(1, 90, 100), 100), 1), 1)
   }
@@ -126,14 +145,16 @@ for (k in c("Supervision" = "points", "Social mobilization" = "smPoints", "Indep
 }
 U <- unname(units)
 U <- U[order(sapply(U, function(u) u$zones[1]), sapply(U, function(u) u$name))]
-camp <- any(!is.na(unlist(lapply(U, function(u) u$v$cov))))
+dkeys <- unlist(lapply(cfg$indicators, function(i) if (i$kind == "daily") i$key))
+camp <- any(sapply(U, function(u) any(!is.na(unlist(u$v[dkeys])))))
+admin <- any(sapply(U, function(u) any(!is.na(u$v$vaxCum))))
 out <- list(
   meta = list(title = "Oromia polio SIA round 2 - GIS", region = REGION, round = D$round, processedAt = D$processedAt,
-              campaignStarted = camp, demo = DEMO, source = URL, woredas = length(W), mapUnits = length(U),
+              campaignStarted = camp, adminReported = admin, lastDay = LAST - 1, demo = DEMO, source = URL, woredas = length(W), mapUnits = length(U),
               unmapped = I(unmapped), covBar = I(covBar)),
   days = I(days), indicators = cfg$indicators, groups = cfg$groups, units = U,
   geo = gj(geo), zones = gj(zsf["name"]), region = gj(reg)$features[[1]], points = pts, others = gj(oth),
   hubs = D$distribution$centerHub$hubs)
 writeLines(toJSON(out, auto_unbox = TRUE, na = "null", null = "null", digits = NA), OUT, useBytes = TRUE)
-cat(sprintf("%d woredas -> %d map units | campaign data: %s | demo: %s | %.2f MB -> %s\n",
-            length(W), length(U), camp, DEMO, file.size(OUT) / 1e6, OUT))
+cat(sprintf("%d woredas -> %d map units | last reported day: %d | campaign data: %s | admin: %s | demo: %s | %.2f MB -> %s\n",
+            length(W), length(U), LAST, camp, admin, DEMO, file.size(OUT) / 1e6, OUT))

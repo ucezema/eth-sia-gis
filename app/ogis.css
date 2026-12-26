@@ -57,3 +57,17 @@ html, body { margin: 0; padding: 0; height: 100%; }
   .ogis-panel.min .s, .ogis-panel.min .b { display: none; }
   .ogis-panel .t { font-size: 13px; }
 }
+
+/* AFP / AEFI alert markers and admin table */
+.ogis-alert{background:none;border:none;white-space:nowrap;transform:translate(-50%,-50%)}
+.ogis-alert span{display:inline-block;font:bold 10px/1 Arial,sans-serif;color:#fff;padding:3px 5px;border-radius:9px;margin:1px;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ogis-alert .afp{background:#B91C1C}.ogis-alert .aefi{background:#EA580C}
+.ogis-panel .chk{display:flex;gap:6px;align-items:center;font-weight:normal;margin:6px 0 2px;font-size:12px}
+.ogis-panel .chk span{color:#666;font-size:11px}
+.ogis-info table.adm{margin:6px 0;border-collapse:collapse;width:100%}
+.ogis-info table.adm th{font-size:10px;color:#555;text-align:right;font-weight:bold}
+.ogis-info table.adm td{font-size:11px;text-align:right;padding:2px 3px;border-bottom:1px solid #eee}
+.ogis-info table.adm td:first-child{text-align:left;color:#444}
+.ogis-info .act.alrt{background:#FEE2E2;border-color:#FCA5A5}
+.ogis-panel label.chk{text-transform:none;letter-spacing:0;color:#222;font-size:12px;font-weight:normal;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ogis-panel label.chk input{width:auto;margin:0}
